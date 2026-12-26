@@ -1,0 +1,5 @@
+# Godot rebuilds this folder by itself
+.godot/
+
+# Python cache
+__pycache__/

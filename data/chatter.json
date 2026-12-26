@@ -1,0 +1,31 @@
+{
+	"cart": [
+		"Heavier every day. I think they are eating the other lunch too.",
+		"Left at the fountain. Yes sir. Sorry sir.",
+		"One of them is snoring. I do not know which.",
+		"They asked me to go around the bumps."
+	],
+	"cart_stop": [
+		"Excuse me. Bullocks coming through.",
+		"They are looking at you now.",
+		"Please move. They get impatient."
+	],
+	"rider_1": [
+		"Faster! The sun is not setting!",
+		"Mind the puddle. Mind it. You did not mind it.",
+		"If I am late, no sugar."
+	],
+	"rider_1_stop": [
+		"Why have we stopped? Who is this?",
+		"I have a meeting about hay."
+	],
+	"rider_2": [
+		"Lovely evening. The last nine hundred also were.",
+		"Good human. Steady.",
+		"Do you smell carrots?"
+	],
+	"rider_2_stop": [
+		"Hello. Do not feed him, please.",
+		"After you. No, after you."
+	]
+}

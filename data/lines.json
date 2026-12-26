@@ -1,0 +1,247 @@
+{
+	"fountain": {
+		"who": "Fountain keeper",
+		"text": "Welcome, traveller. This is our fountain. The water falls up. So does everybody who steps in it.",
+		"choices": [
+			{
+				"say": "Water cannot fall up.",
+				"goto": "fountain_up"
+			},
+			{
+				"say": "Is it always evening here?",
+				"goto": "fountain_evening"
+			},
+			{
+				"say": "Goodbye."
+			}
+		]
+	},
+	"fountain_up": {
+		"who": "Fountain keeper",
+		"text": "Then step in and tell it that. The last man who did is still explaining. We can hear him on quiet nights."
+	},
+	"fountain_evening": {
+		"who": "Fountain keeper",
+		"text": "Always. We tried a morning once, in 1743. You could see everything. Nobody liked it."
+	},
+	"bar": {
+		"who": "Bar owner",
+		"text": "The bar is closed. The drinks are feeling moody. Please use the balcony, it gets lonely.",
+		"choices": [
+			{
+				"say": "How do I get up there?",
+				"goto": "bar_stairs"
+			},
+			{
+				"say": "What do your drinks do?",
+				"goto": "bar_drinks"
+			}
+		]
+	},
+	"bar_stairs": {
+		"who": "Bar owner",
+		"text": "Stairs, on the side. They go up. On most days they also go down."
+	},
+	"bar_drinks": {
+		"who": "Bar owner",
+		"text": "They change your mood. Yesterday a man ordered 'brave' and argued with a goat for six hours. The goat had ordered 'polite'."
+	},
+	"tower": {
+		"who": "Tower guard",
+		"text": "Our clock runs backwards. It is the only honest one left. Yesterday is always on time.",
+		"choices": [
+			{
+				"say": "I heard the bar owner talks to his balcony.",
+				"goto": "tower_gossip"
+			},
+			{
+				"say": "I do not gossip.",
+				"goto": "tower_no"
+			}
+		]
+	},
+	"tower_gossip": {
+		"who": "Tower guard",
+		"text": "Everybody knows that. The balcony told us. Come back when you have something juicy."
+	},
+	"tower_no": {
+		"who": "Tower guard",
+		"text": "A shame. This clock loves gossip. It once stopped for a whole week because nobody had any news."
+	},
+	"laundry": {
+		"who": "Washing woman",
+		"text": "Do not stand between the socks. They have started a union and they are looking for members.",
+		"choices": [
+			{
+				"say": "What do the socks want?",
+				"goto": "laundry_socks"
+			},
+			{
+				"say": "Did something run past here?",
+				"goto": "laundry_trousers"
+			}
+		]
+	},
+	"laundry_socks": {
+		"who": "Washing woman",
+		"text": "To never be separated again. Honestly, it is the most romantic strike we have ever had."
+	},
+	"laundry_trousers": {
+		"who": "Washing woman",
+		"text": "One pair of trousers. Heading for the hills. No one was inside them."
+	},
+	"cows": {
+		"who": "Cow traffic pigeon",
+		"text": "Seven cows are due to land on this roof. They are late. They are always late. They stop to look at grass.",
+		"choices": [
+			{
+				"say": "Cows can fly?",
+				"goto": "cows_fly"
+			},
+			{
+				"say": "Can I go up on the roof?",
+				"goto": "cows_roof"
+			}
+		]
+	},
+	"cows_fly": {
+		"who": "Cow traffic pigeon",
+		"text": "Badly. Why do you think I look like this?"
+	},
+	"cows_roof": {
+		"who": "Cow traffic pigeon",
+		"text": "Stairs on the side. If you hear a moo from above, do not look up. Move."
+	},
+	"bridge": {
+		"who": "Bridge sitter",
+		"text": "Gravity is lazy down in that riverbed. I dropped a leaf there when I was a boy. I am still waiting.",
+		"choices": [
+			{
+				"say": "Can I go down there?",
+				"goto": "bridge_down"
+			},
+			{
+				"say": "What happened to the river?",
+				"goto": "bridge_river"
+			}
+		]
+	},
+	"bakery": {
+		"who": "Baker",
+		"text": "My bread kneads me every morning at five. Lovely hands. Terrible opinions.",
+		"choices": [
+			{
+				"say": "What is in the window?",
+				"goto": "bakery_window"
+			},
+			{
+				"say": "Can I buy a roti?",
+				"goto": "bakery_roti"
+			}
+		]
+	},
+	"bakery_window": {
+		"who": "Baker",
+		"text": "It shows you as the pastry you most look like. I will not tell you yours. You seem like a nice person."
+	},
+	"bakery_roti": {
+		"who": "Baker",
+		"text": "I burnt one. It said sorry. Then it asked for the name of my lawyer."
+	},
+	"post": {
+		"who": "Postman",
+		"text": "Ah, there you are. Thank you for your reply to the letter I am giving you tomorrow.",
+		"choices": [
+			{
+				"say": "What did I say in it?",
+				"goto": "post_reply"
+			},
+			{
+				"say": "You are welcome?",
+				"goto": "post_welcome"
+			}
+		]
+	},
+	"post_reply": {
+		"who": "Postman",
+		"text": "You said sorry. Everyone here does, sooner or earlier."
+	},
+	"post_welcome": {
+		"who": "Postman",
+		"text": "See? You are learning. Most people need until last week."
+	},
+	"bridge_down": {
+		"who": "Bridge sitter",
+		"text": "Of course. Jump gently. My brother jumped properly, and we got a letter from him in spring."
+	},
+	"bridge_river": {
+		"who": "Bridge sitter",
+		"text": "It went to visit the sea and did not come back. Would you?"
+	},
+	"cart": {
+		"who": "Cart puller",
+		"text": "Please make it quick. The bullocks do not like to be late for work.",
+		"choices": [
+			{
+				"say": "Should they not pull you?",
+				"goto": "cart_pull"
+			},
+			{
+				"say": "Where do they work?",
+				"goto": "cart_work"
+			}
+		]
+	},
+	"cart_pull": {
+		"who": "Cart puller",
+		"text": "We tried that. They sat down and looked at me until I understood."
+	},
+	"cart_work": {
+		"who": "Cart puller",
+		"text": "At the field. They stand in it. I carry them there, they stand, I carry them home. They are very tired."
+	},
+	"rider_1": {
+		"who": "Horse in a hurry",
+		"text": "I am late for work and my human stopped for a stone in his shoe. Again.",
+		"choices": [
+			{
+				"say": "Is he all right?",
+				"goto": "rider_1_ok"
+			},
+			{
+				"say": "Why do you ride humans?",
+				"goto": "rider_1_why"
+			}
+		]
+	},
+	"rider_1_ok": {
+		"who": "Horse in a hurry",
+		"text": "He gets a sugar cube every Friday. He has never complained. He has never spoken at all, actually."
+	},
+	"rider_1_why": {
+		"who": "Horse in a hurry",
+		"text": "I used to walk. Then I looked at my legs and thought: four? For what?"
+	},
+	"rider_2": {
+		"who": "Polite horse",
+		"text": "Good evening. It is always good evening. Would you like to pat my human? He is very calm.",
+		"choices": [
+			{
+				"say": "Pat the human",
+				"goto": "rider_2_pat"
+			},
+			{
+				"say": "No, thank you",
+				"goto": "rider_2_no"
+			}
+		]
+	},
+	"rider_2_pat": {
+		"who": "Polite horse",
+		"text": "See? He likes you. He only blinks like that at people he trusts."
+	},
+	"rider_2_no": {
+		"who": "Polite horse",
+		"text": "Wise. The other one bites."
+	}
+}
