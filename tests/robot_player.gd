@@ -1,7 +1,7 @@
 # robot_player.gd - plays the game by itself and checks that nothing is broken.
 # Run it from a terminal in this folder:
 #   godot --headless --fixed-fps 60 --path . -s tests/robot_player.gd
-# It has three parts: tour, talk and weird. To run only one, add:  -- tour
+# It has four parts: tour, talk, weird and funny. To run only one, add:  -- tour
 extends SceneTree
 var m; var p; var v; var fails := 0
 func _init(): go()
@@ -25,11 +25,12 @@ func key(code):
 	if code == KEY_SPACE: return   # keep holding jump; the test lets go itself
 	e = e.duplicate(); e.pressed = false; Input.parse_input_event(e); await frames(2)
 func go():
-	m = load("res://scenes/main.tscn").instantiate(); root.add_child(m); await frames(20); p = m.player; v = m.village
+	m = load("res://scenes/main.tscn").instantiate(); root.add_child(m); await frames(20); p = m.player; v = m.village; m.get_node("Chaos").enabled = false     # no surprise cows while measuring
 	var only := OS.get_cmdline_user_args()
 	if only.is_empty() or "tour" in only: await tour()
 	if only.is_empty() or "talk" in only: await talk()
 	if only.is_empty() or "weird" in only: await weird()
+	if only.is_empty() or "funny" in only: await funny()
 	print("FAILS: ", fails); quit()
 
 func tour():
@@ -76,6 +77,12 @@ func talk():
 	for t in v.talkers: used[t.line] = 1
 	for id in L: for ch in L[id].get("choices", []): if ch.has("goto"): used[ch.goto] = 1; ok(L.has(ch.goto), "link " + ch.goto)
 	for id in L: if not used.has(id): ok(false, "unused line " + id)
+	var chaos = m.get_node("Chaos")
+	for id in L:
+		if L[id].has("sound"): ok(ResourceLoader.exists("res://sounds/%s.wav" % L[id].sound), "sound for " + id)
+		if L[id].has("do"): ok(chaos.has_method("event_" + L[id].do) and not L[id].has("choices"), "event for " + id)
+	ok(m.get_node("Sounds").played.keys().any(func(k): return k.begins_with("babble")), "people have voices")
+	m.dialogue._visits.erase("bar"); m.dialogue._current = L.bar; ok(m.dialogue._words("bar") == L.bar.text and m.dialogue._words("bar") == L.bar.again[0], "they say something new when you come back")
 
 func weird():
 	var ph = m.get_node("PhysicsBreaks"); var vi = m.get_node("Villagers")
@@ -118,3 +125,28 @@ func weird():
 		if i % 3 == 0:
 			await key(KEY_SPACE); Input.action_release("jump")
 	ok(low > -4.0, "never fell through the ground (lowest %.2f)" % low)
+
+func funny():
+	var ch = m.get_node("Chaos"); var so = m.get_node("Sounds"); var vi = m.get_node("Villagers"); m.get_node("PhysicsBreaks").clock = 9999.0
+	for t in v.talkers: if not t.line in ["cart", "rider_1", "rider_2"]: ok(vi.chatter.has("heckle_" + t.line), "%s has something to shout" % t.who)
+	for e in ch.EVENTS: ok(ch.has_method("event_" + e), "event " + e)
+	await at(0, 30); await frames(700)                  # let the first sounds finish
+	for e in ch.EVENTS:
+		await at(0, 9 if e == "sneeze" else 30); p.face(Vector3(0, 0, -1))
+		if e == "sneeze": await at(4.6, 7.0)
+		if e == "toot": var cart = vi.walkers[0]; await at(cart.node.position.x + 5.0, cart.node.position.z)
+		var before: int = ch.get_child_count(); var where: Vector3 = p.position; var heads: float = 1.0; var moved := 0.0
+		ok(ch.start(e), "%s starts" % e)
+		for i in 1000:
+			await physics_frame; heads = maxf(heads, ch._heads); moved = maxf(moved, p.position.distance_to(where))
+		ok(ch.get_child_count() == before, "%s cleans up after itself (%d things left)" % [e, ch.get_child_count() - before])
+		if e == "heads": ok(heads > 2.0 and is_equal_approx(ch._heads, 1.0), "heads grew to %.1f and shrank again" % heads)
+		if e == "sneeze": ok(moved > 1.5, "the sneeze threw you %.1f m" % moved)
+		if e == "pot": ok(ch._pot == null and so.played.get("bonk", 0) > 0, "the pot landed and left")
+		ok(p.is_on_floor() and p.position.y > -4.0, "  and you are still standing")
+	for spot in [[0, -28], [-21.4, 3.2], [40, 0], [-13, -14], [0, 20]]: await at(spot[0], spot[1]); ok(ch.start("trousers"), "the trousers find a way past you at %s" % [spot])
+	await frames(500)
+	await at(0, 30); p.position.y += 14.0; await frames(150); ok(p.falls >= 1, "a hard landing is noticed")
+	ch.enabled = true; ch.wait = 1.0; var total: int = ch.happened.values().reduce(func(a, b): return a + b, 0)
+	for i in 5: await walk(Vector2(randf_range(-4, 4), randf_range(-40, 40)), true, 900)
+	ok(ch.happened.values().reduce(func(a, b): return a + b, 0) > total, "events happen by themselves: %s" % ch.happened)

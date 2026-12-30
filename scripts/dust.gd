@@ -33,6 +33,21 @@ func trail(node: Node3D, at: Vector3) -> void:
 	p.position = at
 
 
+# One big cloud, all at once: for things that land badly.
+func burst(at: Vector3, size := 1.0) -> void:
+	var p := _puffs()
+	p.one_shot = true
+	p.explosiveness = 0.95
+	p.global_position = at
+	p.scale = Vector3.ONE * size
+	var f: ParticleProcessMaterial = p.process_material
+	f.emission_sphere_radius = 0.6 * size
+	f.initial_velocity_max = 3.0 * size
+	f.scale_max = 2.2 * size
+	p.finished.connect(p.queue_free)
+	p.restart()
+
+
 func _puffs() -> GPUParticles3D:
 	var p := _make(46, 1.3, 0.75, Color(0.24, 0.17, 0.17, 0.20))
 	var f: ParticleProcessMaterial = p.process_material

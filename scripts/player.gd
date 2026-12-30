@@ -11,6 +11,7 @@ const GRAVITY := 22.0
 const COYOTE_TIME := 0.12      # you can still jump this long after leaving a ledge
 const JUMP_MEMORY := 0.12      # pressing jump this early before landing still counts
 const MOUSE_SPEED := 0.0028
+const HARD_LANDING := 14.0     # hit the ground faster than this and everybody laughs. A normal jump is 8.4
 
 var gravity_scale := 1.0       # later, gravity breaks will change this number
 var frozen := false            # true while talking
@@ -19,6 +20,9 @@ var _coyote := 0.0
 var _jump_wanted := 0.0
 var _squash := 0.0             # landing bounce
 var _air_time := 0.0
+var jumps := 0                 # the town news counts these
+var falls := 0
+var _shake := 0.0              # camera shake, in metres
 var _launched := false         # true while something else threw us upward
 
 var _pivot: Node3D             # the camera turns around this point
@@ -121,20 +125,25 @@ func _physics_process(delta: float) -> void:
 	_jump_wanted -= delta
 	if _jump_wanted > 0.0 and _coyote > 0.0 and not frozen:
 		velocity.y = JUMP_SPEED
+		jumps += 1
+		$"../Sounds".play("boing", global_position, -11.0, 1.7)
 		_jump_wanted = 0.0
 		_coyote = 0.0
 	elif not is_on_floor():
 		# Let go of jump early for a small hop.
 		var pull := 2.0 if velocity.y > 0.0 and not _launched and not Input.is_action_pressed("jump") else 1.0
 		velocity.y -= GRAVITY * gravity_scale * pull * delta
+	var falling := -velocity.y
 	move_and_slide()
+	if is_on_floor() and falling > HARD_LANDING:
+		_hard_landing()
 
 	if velocity.y <= 0.0:
 		_launched = false
 	if is_on_floor():
 		if _air_time > 0.25:
 			_squash = minf(_air_time * 0.12, 0.10)
-			$"../Sounds".play("thud", global_position, -16.0)
+			$"../Sounds".play("thud", global_position, -8.0)
 		_air_time = 0.0
 	else:
 		_air_time += delta
@@ -150,6 +159,9 @@ func _process(delta: float) -> void:
 	# While talking the camera moves over your shoulder, so you can see the other face.
 	var side := 0.62 if frozen else (0.0 if _arm.get_hit_length() < 1.2 else 0.30)
 	_arm.position.x = lerpf(_arm.position.x, side, 1.0 - exp(-5.0 * delta))
+	_shake = move_toward(_shake, 0.0, delta * 0.5)
+	_camera.h_offset = randf_range(-_shake, _shake)
+	_camera.v_offset = randf_range(-_shake, _shake)
 	_arm.spring_length = lerpf(_arm.spring_length, 1.9 if frozen else _zoom, 1.0 - exp(-8.0 * delta))
 	if frozen:
 		_pivot.rotation.y = lerp_angle(_pivot.rotation.y, _talk_side, 1.0 - exp(-5.0 * delta))
@@ -168,7 +180,7 @@ func _animate(delta: float, speed: float) -> void:
 	if s != _last_step:
 		_last_step = s
 		if is_on_floor() and speed > 0.8:
-			$"../Sounds".step(global_position, _floor_kind(), -20.0 + speed)
+			$"../Sounds".step(global_position, _floor_kind(), -14.0 + speed)
 
 
 func _floor_kind() -> String:
@@ -197,6 +209,40 @@ func launch(metres: float) -> void:
 	velocity.y = sqrt(2.0 * GRAVITY * gravity_scale * metres)
 	_launched = true
 	_coyote = 0.0
+
+
+func _hard_landing() -> void:
+	falls += 1
+	flatten(0.6)
+	shake(0.12)
+	$"../Sounds".sting("big_thud", -6.0, 1.3)
+	$"../Sounds".sting("crowd_laugh", -7.0)
+
+
+func flatten(how_much: float) -> void:      # squashed like a cartoon, then slowly back to normal
+	_squash = how_much
+
+
+func shake(metres: float) -> void:
+	_shake = maxf(_shake, metres)
+
+
+func shove(push: Vector3) -> void:          # knocked away by something rude
+	velocity = push
+	_launched = true
+	_coyote = 0.0
+
+
+func head() -> Vector3:
+	return _figure.global_transform * _figure.bone_at("head")
+
+
+func figure() -> Figure:
+	return _figure
+
+
+func facing() -> Vector3:                   # the way the camera looks, flat on the ground
+	return Vector3.FORWARD.rotated(Vector3.UP, _pivot.rotation.y)
 
 
 func face(way: Vector3) -> void:      # turns the body and the camera

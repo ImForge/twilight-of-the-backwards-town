@@ -2,30 +2,162 @@
 	"cart": [
 		"Heavier every day. I think they are eating the other lunch too.",
 		"Left at the fountain. Yes sir. Sorry sir.",
-		"One of them is snoring. I do not know which.",
-		"They asked me to go around the bumps."
+		"One of them is snoring. I am jealous of his life.",
+		"They asked me to go round the bumps. I AM the bump.",
+		"I have a degree, you know."
 	],
 	"cart_stop": [
-		"Excuse me. Bullocks coming through.",
-		"They are looking at you now.",
-		"Please move. They get impatient."
+		"Move. They have places to stand.",
+		"Excuse me. Bullocks coming through. Real ones, not like you.",
+		"You are in the road. The road was here first.",
+		"They are looking at you. They are not impressed."
 	],
 	"rider_1": [
-		"Faster! The sun is not setting!",
+		"Faster! My grandmother is faster, and she is a table now!",
 		"Mind the puddle. Mind it. You did not mind it.",
-		"If I am late, no sugar."
+		"If I am late, no sugar. If I am early, also no sugar.",
+		"Left! Your OTHER left! How many do you have?!"
 	],
 	"rider_1_stop": [
-		"Why have we stopped? Who is this?",
-		"I have a meeting about hay."
+		"Why have we stopped? Who is this? Why is it dressed like that?",
+		"Run it over. Gently. We are not animals.",
+		"I have a meeting about hay, and you are not hay!"
 	],
 	"rider_2": [
 		"Lovely evening. The last nine hundred also were.",
-		"Good human. Steady.",
-		"Do you smell carrots?"
+		"Good human. Steady. Try not to be so sweaty, dear.",
+		"Do you smell carrots? No? Then it is only sadness."
 	],
 	"rider_2_stop": [
-		"Hello. Do not feed him, please.",
-		"After you. No, after you."
+		"Do not feed him, please. He will expect it.",
+		"After you. No, after you. No, really, get out of the way.",
+		"What a pleasant obstacle you are."
+	],
+	"heckle_fountain": [
+		"Oh look, it walks!",
+		"Stand up straight! ...Oh. That is straight.",
+		"I have seen puddles with more depth."
+	],
+	"heckle_bar": [
+		"CLOSED!",
+		"Whatever you are selling, we are allergic.",
+		"Even the drinks are pretending to be empty."
+	],
+	"heckle_tower": [
+		"Suspicious! And badly dressed!",
+		"Keep moving! Not towards me!",
+		"I have reported you to the clock."
+	],
+	"heckle_laundry": [
+		"Hide the soap, it will cry!",
+		"Who left THAT out in the rain?",
+		"Even the trousers ran away from you."
+	],
+	"heckle_cows": [
+		"TARGET SPOTTED.",
+		"You are cleared for leaving.",
+		"I can hit a hat from up there. Ask anybody without a hat."
+	],
+	"heckle_bridge": [
+		"Oh no. Eye contact.",
+		"Pretend I am a tree.",
+		"It is coming this way. Why is it coming this way?"
+	],
+	"heckle_bakery": [
+		"Do not breathe on the bread!",
+		"The dough is laughing at you. Listen.",
+		"We do not serve whatever that is."
+	],
+	"heckle_post": [
+		"Still no letters! Still nobody!",
+		"I would wave, but it is in the contract.",
+		"Return to sender!"
+	],
+	"cow_down": [
+		"Do not help me. I meant that.",
+		"Nobody saw. You did not see. Good.",
+		"I asked for a window seat and I left through it.",
+		"Ten out of ten. Do not check.",
+		"Did I hit anybody? ...Did I MISS anybody?"
+	],
+	"cow_up": [
+		"Right. Back to work.",
+		"Tell no one.",
+		"This is why I drink milk."
+	],
+	"trousers": [
+		"FREEDOM!",
+		"NOBODY IS INSIDE ME!",
+		"YOU WILL NEVER IRON ME ALIVE!",
+		"RUN! SHE HAS A PEG!"
+	],
+	"chaser": [
+		"COME BACK! YOU ARE STILL WET!",
+		"I GAVE YOU POCKETS!",
+		"STOP THOSE LEGS!"
+	],
+	"pot": [
+		"It suits you. We can no longer see your face.",
+		"Best hat you have ever worn.",
+		"Leave it on. Please. For all of us."
+	],
+	"splat": [
+		"Direct hit!",
+		"Somebody had to.",
+		"That is good luck! For me!",
+		"You were already like that when I got here."
+	],
+	"parade": [
+		"Is this our leader? We were told taller.",
+		"Left, right, left... it only knows left.",
+		"We are circling. Like vultures, but honest.",
+		"Where are we going? Does it know?"
+	],
+	"parade_end": [
+		"Worst parade ever. We resign.",
+		"We have seen enough.",
+		"This was a dare."
+	],
+	"toot": [
+		"That was the one on the left.",
+		"...I pull this. Every day. From the front, thank God.",
+		"He says it was you.",
+		"Sir. SIR. We talked about this."
+	],
+	"goat": [
+		"(You hear a goat. There is no goat.)",
+		"(The goat has sent you a bill.)"
+	],
+	"news_idle": [
+		"Stranger stands still for a long time. Village moss is worried about its job.",
+		"Local statue turns out to be the traveller. Children disappointed.",
+		"Traveller does nothing. Experts call it their best work yet."
+	],
+	"news_jump": [
+		"Traveller has now jumped {jumps} times. Ground still winning.",
+		"{jumps} jumps, and not one of them had a reason.",
+		"Doctors confirm: jumping {jumps} times does not make you taller."
+	],
+	"news_fall": [
+		"Traveller falls from the sky {falls} times. Sky says 'we threw them out'.",
+		"Ground files complaint after being hit {falls} times by the same face."
+	],
+	"news_talk": [
+		"Traveller has spoken to {talks} people. {talks} people are now moving house.",
+		"{talks} conversations today. Survivors are being given tea."
+	],
+	"news_pot": [
+		"Traveller wears pot on head. Looks improve by half.",
+		"Pot asks for privacy at this difficult time."
+	],
+	"news_any": [
+		"Tomorrow's weather: evening. The day after: guess.",
+		"Goat wins another court case. Judge now also goat.",
+		"Socks still on strike. Feet 'left out in the cold'.",
+		"Village votes on nicest visitor. Traveller comes third. There were two.",
+		"Missing: one river. Last seen leaving on purpose.",
+		"Man finds meaning of life, uses it to hold a door open.",
+		"Bread's political party now leading in the polls.",
+		"Traveller's lamp asks for a different traveller."
 	]
 }

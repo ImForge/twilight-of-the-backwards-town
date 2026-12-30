@@ -70,6 +70,7 @@ func start_break() -> void:
 	on_break = true
 	clock = BREAK_TIME
 	hud.announce("Gravity has gone on its break", "Jump!")
+	$"../Sounds".sting("stretch", -9.0, 0.8)
 
 
 func end_break() -> void:
@@ -77,6 +78,7 @@ func end_break() -> void:
 	clock = WORK_TIME
 	hud.countdown("")
 	hud.announce("Gravity is back", "It says sorry. It does not look sorry.")
+	$"../Sounds".sting("falling", -9.0, 1.4)
 
 
 func in_riverbed(p: Vector3) -> bool:
@@ -122,7 +124,7 @@ func _float_things(delta: float) -> void:
 			n.rotation.x = lerp_angle(n.rotation.x, 0.0, 1.0 - exp(-8.0 * delta))
 			n.rotation.z = lerp_angle(n.rotation.z, 0.0, 1.0 - exp(-8.0 * delta))
 			if n.position.y <= o.ground:
-				$"../Sounds".play("thud", n.global_position, -8.0, 1.3, 16.0)
+				$"../Sounds".play("thud", n.global_position, 0.0, 1.3, 20.0)
 				o.squash = 0.35
 				n.rotation.x = 0.0
 				n.rotation.z = 0.0
@@ -192,7 +194,7 @@ func _fountain_launch() -> void:
 	var p: Vector3 = player.position
 	if Vector2(p.x, p.z).length() < 2.95 and p.y < 1.2 and player.velocity.y <= 0.5:
 		player.launch(15.0 if on_break else 8.4)
-		$"../Sounds".play("splash", p, -4.0)
+		$"../Sounds".play("splash", p, 4.0)
 
 
 # ---------------------------------------------------------------- leaves that never land

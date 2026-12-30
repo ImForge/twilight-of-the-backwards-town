@@ -6,6 +6,8 @@ var _title: Label
 var _small: Label
 var _hint: Label
 var _count: Label
+var _news: Label
+var _news_tween: Tween
 var _flash: ColorRect
 var _tween: Tween
 
@@ -21,7 +23,13 @@ func _ready() -> void:
 	_prompt = _label(22, 0.7, 0.76)
 	_count = _label(20, 0.02, 0.07)
 	_hint = _label(16, 0.93, 0.98)
-	_hint.text = "WASD move    Mouse look    Wheel zoom    Shift run    Space jump    E talk    M music    F2 faster picture    Esc free mouse"
+	_news = _label(23, 0.79, 0.91)
+	_news.anchor_left = 0.12
+	_news.anchor_right = 0.88
+	_news.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_news.add_theme_color_override("font_color", Color("ffd27a"))
+	_news.modulate.a = 0.0
+	_hint.text = "WASD move    Mouse look    Wheel zoom    Shift run    Space jump    E talk    G something weird    M music    F2 faster picture    Esc free mouse"
 	announce("Twilight of the Backwards Town", "It is always evening here")
 	var t := create_tween()
 	t.tween_interval(14.0)
@@ -66,6 +74,72 @@ func announce(big: String, small: String) -> void:
 	_tween.parallel().tween_property(_small, "modulate:a", 0.0, 0.8)
 
 
+func news(text: String) -> void:      # the town crier. You cannot see him. He can see you.
+	_news.text = text
+	if _news_tween:
+		_news_tween.kill()
+	_news.modulate.a = 1.0
+	_news_tween = create_tween()
+	_news_tween.tween_interval(5.0)
+	_news_tween.tween_property(_news, "modulate:a", 0.0, 0.8)
+
+
+func splat() -> void:                 # a present from a pigeon, on your screen
+	var mess := Node2D.new()
+	mess.position = Vector2(randf_range(0.36, 0.64), randf_range(0.24, 0.40)) * _flash.size
+	add_child(mess)
+	var white := Color("efece0")
+	_blob(mess, Vector2.ZERO, 74.0, white, 0.10)
+	for i in 11:                      # a bumpy edge
+		_blob(mess, Vector2.from_angle(TAU * i / 11.0 + randf() * 0.4) * randf_range(52.0, 80.0), randf_range(16.0, 36.0), white, 0.08)
+	for i in 13:                      # drops thrown outwards, each at the end of a thin streak
+		var way := Vector2.from_angle(TAU * i / 13.0 + randf() * 0.4)
+		var far := randf_range(105.0, 215.0)
+		var streak := Line2D.new()
+		streak.points = PackedVector2Array([way * 60.0, way * far])
+		streak.width = randf_range(5.0, 11.0)
+		var thin := Curve.new()
+		thin.add_point(Vector2(0, 1))
+		thin.add_point(Vector2(1, 0.25))
+		streak.width_curve = thin
+		streak.default_color = white
+		mess.add_child(streak)
+		_blob(mess, way * far, randf_range(6.0, 15.0), white, 0.08)
+	for i in 5:                       # you do not want to know
+		_blob(mess, Vector2.from_angle(randf() * TAU) * randf_range(0.0, 26.0), randf_range(8.0, 20.0), Color("6f7355"), 0.12)
+	for i in 4:                       # and long ones running down
+		var drip := Line2D.new()
+		drip.default_color = Color("efece0")
+		drip.width = randf_range(11.0, 22.0)
+		drip.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		drip.end_cap_mode = Line2D.LINE_CAP_ROUND
+		var x := -66.0 + i * 42.0 + randf_range(-8.0, 8.0)
+		drip.points = PackedVector2Array([Vector2(x, 20), Vector2(x, 60)])
+		mess.add_child(drip)
+		drip.create_tween().tween_method(func(y: float): drip.set_point_position(1, Vector2(x, y)), 60.0, randf_range(150.0, 330.0), 3.6)
+	mess.scale = Vector2.ONE * 0.2
+	var t := mess.create_tween()
+	t.tween_property(mess, "scale", Vector2.ONE, 0.09)
+	t.tween_interval(2.8)
+	t.tween_property(mess, "modulate:a", 0.0, 1.2)
+	t.tween_callback(mess.queue_free)
+
+
+func _blob(on: Node2D, at: Vector2, size: float, c: Color, rough: float) -> void:      # a round shape with an uneven edge
+	var shape := Polygon2D.new()
+	var points := PackedVector2Array()
+	var wave := randf() * TAU
+	for i in 48:
+		var a := TAU * i / 48.0
+		var bump := sin(a * 5.0 + wave) * 0.45 + sin(a * 9.0 + wave * 2.0) * 0.35 + sin(a * 14.0) * 0.2
+		points.append(Vector2.from_angle(a) * size * (1.0 + bump * rough))
+	shape.polygon = points
+	shape.color = c
+	shape.position = at
+	shape.antialiased = true
+	on.add_child(shape)
+
+
 func dust_flash() -> void:      # hides the moment you wrap around the village
 	_flash.color.a = 1.0
 	create_tween().tween_property(_flash, "color:a", 0.0, 1.0)
@@ -76,3 +150,4 @@ func _process(_delta: float) -> void:      # nothing in the way while somebody t
 	_hint.visible = quiet
 	_title.visible = quiet
 	_small.visible = quiet
+	_news.visible = quiet

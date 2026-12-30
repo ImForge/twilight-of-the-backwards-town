@@ -61,6 +61,10 @@ func bone_at(bone: String) -> Vector3:       # where a bone is now, in this node
 	return model.transform * (bones.transform * bones.get_bone_global_pose(_id[bone]).origin)
 
 
+func big_head(size: float) -> void:           # 1.0 is normal
+	bones.set_bone_pose_scale(_id["head"], Vector3.ONE * size)
+
+
 # Turns one joint. The angles are easy to think about: x = nod, y = turn, z = tilt.
 func turn(bone: String, x: float, y := 0.0, z := 0.0) -> void:
 	spin(bone, Quaternion.from_euler(Vector3(x, y, z)))

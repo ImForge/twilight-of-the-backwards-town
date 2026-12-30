@@ -2,9 +2,15 @@ extends CanvasLayer
 # dialogue.gd - the speech box. All the words live in data/lines.json.
 # One line looks like this:
 #   "roti": { "who": "Burnt roti", "text": "Sorry.", "choices": [ {"say": "It is fine", "goto": "roti_2"} ] }
-# A line with no choices ends the talk when you press E.
+# A line with no choices ends the talk when you press E. A line can also have:
+#   "again": ["...", "..."]    what they say when you come back, one after the other
+#   "sound": "rimshot"         a sound when the last letter appears (any file in sounds/)
+#   "do": "cow"                something from chaos.gd that happens when the talk ends
 
 signal finished
+signal wish(event: String)
+
+@onready var sounds := $"../Sounds"
 
 var open := false
 var lines := {}
@@ -16,6 +22,8 @@ var _choices: VBoxContainer
 var _footer: Label
 var _current := {}
 var _typed := 0.0
+var _visits := {}             # how many times you have heard each line
+var _next_syllable := 0
 
 
 func _ready() -> void:
@@ -86,7 +94,8 @@ func _show(id: String) -> void:
 		return
 	_current = lines[id]
 	_who.text = _current.who
-	_text.text = _current.text
+	_text.text = _words(id)
+	_next_syllable = 0
 	_text.visible_characters = 0
 	_typed = 0.0
 	for old in _choices.get_children():
@@ -111,6 +120,16 @@ func _show(id: String) -> void:
 	_shrink()
 
 
+# The normal words the first time. After that, the "again" list from top to bottom, and round again.
+func _words(id: String) -> String:
+	var visit: int = _visits.get(id, 0)
+	_visits[id] = visit + 1
+	var again: Array = _current.get("again", [])
+	if visit == 0 or again.is_empty():
+		return _current.text
+	return again[(visit - 1) % again.size()]
+
+
 func _shrink() -> void:   # make the box fit the new text exactly
 	await get_tree().process_frame
 	_panel.size.y = 0
@@ -123,12 +142,17 @@ func _process(delta: float) -> void:
 		return
 	_typed += delta * 55.0        # letters per second
 	_text.visible_characters = int(_typed)
+	if _typed >= _next_syllable:          # a silly noise every few letters
+		_next_syllable += 5
+		sounds.babble(_current.who)
 	if _typed >= _text.text.length():
 		_all_typed()
 
 
 func _all_typed() -> void:
 	_text.visible_ratio = 1.0
+	if _current.has("sound"):
+		sounds.sting(_current.sound, -3.0)
 	if _choices.get_child_count() > 0:
 		_choices.show()
 		_choices.get_child(0).grab_focus()
@@ -168,3 +192,5 @@ func _close() -> void:
 	_panel.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	finished.emit()
+	if _current.has("do"):
+		wish.emit(_current.do)

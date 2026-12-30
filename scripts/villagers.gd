@@ -97,7 +97,7 @@ func _cart(points: Array, speed: float, body: String, clothes: Dictionary) -> Wa
 	w.puller.hold = [Vector3(0.36, 1.03, 0.40), Vector3(-0.36, 1.03, 0.40)]      # the bar between the shafts
 	w.node.add_child(w.puller)
 	dust.trail(w.node, Vector3(0, 0.1, -0.8))
-	sounds.loop("cart_loop", w.node, -6.0, 16.0)
+	sounds.loop("cart_loop", w.node, 0.0, 20.0)
 	return w
 
 
@@ -275,8 +275,10 @@ func _someone_speaks() -> void:
 				key += "_stop"
 	if best:
 		bubble(best, chatter[key].pick_random(), 2.1)
-		if key.begins_with("rider"):
-			sounds.play(["snort", "neigh"].pick_random(), best.global_position + Vector3.UP, -6.0)
+		var who: String = "Cart puller" if key.begins_with("cart") else ("Horse in a hurry" if key.begins_with("rider_1") else "Polite horse")
+		sounds.mumble(who, best.global_position + Vector3.UP)
+		if key.begins_with("rider") and randf() < 0.5:
+			sounds.play(["snort", "neigh"].pick_random(), best.global_position + Vector3.UP, 0.0)
 	elif randf() < 0.6:
 		var word: String = _signals.pick_random()
 		bubble(cows[0].node, morse(word), 3.6, 72)
@@ -296,9 +298,15 @@ func morse(word: String) -> String:
 func _moo(word: String) -> void:
 	for l in word:
 		for s in MORSE.get(l, ""):
-			sounds.play("moo_long" if s == "-" else "moo_short", cows[0].node.global_position, 6.0, 1.0, 90.0)
+			sounds.play("moo_long" if s == "-" else "moo_short", cows[0].node.global_position, 14.0, 1.0, 110.0)
 			await get_tree().create_timer(1.15 if s == "-" else 0.45).timeout
 		await get_tree().create_timer(0.35).timeout
+
+
+# Something important is about to be said, so everybody else stops.
+func hush() -> void:
+	_bubble_wait = maxf(_bubble_wait, 4.5)
+	get_tree().call_group("bubbles", "hide")
 
 
 func bubble(on: Node3D, text: String, above: float, size := 40) -> void:
@@ -314,6 +322,10 @@ func bubble(on: Node3D, text: String, above: float, size := 40) -> void:
 	l.width = 620
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	l.top_level = false
+	l.no_depth_test = true          # nothing can stand in front of the joke
+	l.render_priority = 11
+	l.outline_render_priority = 10
+	l.add_to_group("bubbles")
 	l.position.y = above
 	on.add_child(l)
 	var t := l.create_tween()

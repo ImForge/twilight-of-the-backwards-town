@@ -12,6 +12,7 @@ const TALK_DISTANCE := 3.0
 @onready var hud := $Hud
 @onready var dialogue := $Dialogue
 
+var talks := 0            # the town news counts these
 var found := {}           # names of places you have discovered
 var near = null           # the talker you are standing next to (or null)
 var _speaker = null       # the figure whose mouth is moving
@@ -43,6 +44,7 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and near and not dialogue.open:
 		player.frozen = true
+		talks += 1
 		player.look_towards(near.node.global_position)
 		_speaker = near.figure
 		dialogue.start(near.line)
